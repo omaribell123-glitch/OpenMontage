@@ -1,0 +1,7 @@
+# OpenMontage - Reference analysis + life-story extras
+# Install with `make install-life-story` (also fetches the Piper voice).
+yt-dlp>=2026.12.12          # video_downloader: fetch reference videos
+youtube-transcript-api>=1.2 # transcript_fetcher: free YouTube captions
+faster-whisper>=1.2         # transcriber: local speech-to-text with word timings
+av>=12,<16                  # faster-whisper's decode_audio passes an argument av 16+ removed
+piper-tts>=1.3              # piper_tts: free local narration

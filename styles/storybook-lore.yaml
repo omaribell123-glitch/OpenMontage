@@ -1,0 +1,114 @@
+identity:
+  name: "Storybook Lore"
+  category: custom
+  mood: dark, warm, nostalgic, dramatic, wry
+  pace: fast
+  best_for: >
+    Long-form second-person life stories ("what if you were born as..."),
+    biography and lore recaps told as illustrated cutout animation with a
+    storybook/film finish. Pairs with the life-story pipeline and the
+    LifeStory Remotion composition.
+
+visual_language:
+  color_palette:
+    primary: ["#2a1c10", "#4a3420"]
+    accent: ["#b3261e", "#c9a46a"]
+    background: "#120b06"
+    text: "#f1e6cc"
+    muted: "#8a7658"
+  composition: >
+    Theatrical, mostly frontal staging. Characters stand on a floor line in
+    the lower third; one or two characters per shot. Props and documents fill
+    the frame square-on. Leave headroom for tags and speech bubbles.
+  texture: >
+    Flat cutout shapes with dark ink outlines, soft painted shading, film
+    grain, warm paper tint and a heavy vignette on every shot. Flashbacks go
+    sepia.
+
+typography:
+  headings:
+    font: "Anton"
+    weight: 400
+    tracking: "0.03em"
+  body:
+    font: "Playfair Display"
+    weight: 400
+    line_height: 1.35
+  code:
+    font: "Special Elite"
+    weight: 400
+  scale_system: "major_third"
+  weight_matrix:
+    title: 400
+    heading: 400
+    body: 400
+    caption: 400
+
+motion:
+  transitions: [cut, dip-black, flash, fade]
+  animation_style: >
+    Cutout puppetry: pose hits that ease in 0.25 s, expression swaps that
+    snap, idle breathing and blinks. Props pop in on a short spring. Camera is
+    a slow push-in, pull-out or pan across the whole shot; never handheld.
+  pacing_rules:
+    min_scene_hold_seconds: 0.8
+    max_scene_hold_seconds: 8
+    text_card_hold_seconds: 1.6
+    stat_card_hold_seconds: 2.0
+    transition_duration_seconds: 0.35
+  entrance: "spring pop (scale 0 -> 1, slight overshoot) for tags, photos and bubbles; slam (scale 2 -> 1) for stamps and newspapers"
+  exit: "hard cut"
+
+audio:
+  voice_style: >
+    One calm, smooth, neutral narrator in second person ("you"). Dry and
+    understated even at the darkest beats; about 155 words per minute; speech
+    on screen roughly 85% of the runtime.
+  music_mood: "dark ambient orchestral score, low strings and piano, swelling under chapter turns"
+  music_volume: 0.18
+  sfx_style: "sparse and diegetic: door slams, gunshots, paper thumps on stamps and pins"
+  ducking_threshold_db: -6
+
+asset_generation:
+  image_prompt_prefix: >
+    flat 2D cutout illustration, storybook style, dark ink outlines, muted warm
+    palette of browns sepia navy and brick red, soft painted shading, subtle
+    paper texture, theatrical frontal staging,
+  image_negative_prompt: "photorealistic, 3d render, anime, glossy, neon, gradient mesh, text, watermark, logo"
+  diagram_style: "pinned polaroids, newspapers, manila dossiers and hand-drawn maps with red route lines"
+  consistency_anchors:
+    - "Same character sheet for every appearance of a character (one sheet per life stage)"
+    - "Chibi big-head design for childhood, realistic-flat design for adulthood"
+    - "Dark ink outlines on every shape"
+    - "Film grain + vignette + warm tint over every shot"
+    - "Red (#b3261e) reserved for danger, crossings-out, stamps and route lines"
+
+overlays:
+  section_title:
+    text: "#f1e6cc"
+    accent: "#8a2a1e"
+  key_term:
+    bg: "#fbf7ee"
+    text: "#1b120c"
+    radius: 6
+
+quality_rules:
+  - "Median shot length 2-3 s; no more than 3 consecutive shots over 5 s"
+  - "Every shot has visible motion: a camera move, a pose/expression change, or a prop entering"
+  - "A label tag (place, age or year) whenever time or place changes"
+  - "Each chapter opens on a new location or a time jump"
+  - "Characters stay on-model across the whole video"
+  - "Text must be readable at 720p"
+  - "The story must be original or public-domain; never reproduce another creator's characters or art"
+
+chart_palette:
+  - "#b3261e"
+  - "#c9a46a"
+  - "#3f6a8a"
+  - "#4f7a5a"
+  - "#8a7658"
+
+color_rules:
+  harmony_type: "analogous"
+  contrast_validation: true
+  colorblind_safe: false

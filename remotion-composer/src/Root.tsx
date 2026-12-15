@@ -16,6 +16,8 @@ import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
 import { LyricOverlay, LyricOverlayProps, calculateLyricOverlayMetadata } from "./LyricOverlay";
+import { LifeStory, calculateLifeStoryMetadata, sampleLifeStory } from "./lore";
+import type { LifeStoryProps } from "./lore";
 
 // ---------------------------------------------------------------------------
 // Theme System — prevents every video from looking like dark fintech
@@ -297,6 +299,16 @@ export const Root: React.FC = () => {
           bottomY: 0.88,
         } as LyricOverlayProps}
         calculateMetadata={calculateLyricOverlayMetadata}
+      />
+      <Composition
+        id="LifeStory"
+        component={LifeStory}
+        durationInFrames={30 * 60}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={sampleLifeStory as LifeStoryProps}
+        calculateMetadata={calculateLifeStoryMetadata}
       />
       <Composition
         id="EndTag"

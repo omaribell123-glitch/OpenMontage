@@ -3,6 +3,9 @@ import { cancelRender, continueRender, delayRender } from "remotion";
 import playfairItalicUrl from "../fonts/PlayfairDisplay-Italic-latin.woff2";
 import playfairUrl from "../fonts/PlayfairDisplay-latin.woff2";
 import spaceGroteskUrl from "../fonts/SpaceGrotesk-latin.woff2";
+import antonUrl from "../fonts/Anton-latin.woff2";
+import specialEliteUrl from "../fonts/SpecialElite-latin.woff2";
+import permanentMarkerUrl from "../fonts/PermanentMarker-latin.woff2";
 
 /**
  * Fonts bundled with the compositions instead of fetched from Google Fonts at
@@ -52,4 +55,12 @@ const register = (family: string, url: string, style: "normal" | "italic", weigh
 export const loadSpaceGrotesk = (weights: string[]) => ({ fontFamily: register("Space Grotesk", spaceGroteskUrl, "normal", weights) });
 export const loadPlayfair = (style: "normal" | "italic", weights: string[]) => ({
   fontFamily: register("Playfair Display", style === "italic" ? playfairItalicUrl : playfairUrl, style, weights),
+});
+
+// Life-story ("storybook lore") fonts. Anton (OFL), Special Elite and
+// Permanent Marker (Apache 2.0); licences in ../fonts.
+export const loadAnton = () => ({ fontFamily: register("Anton", antonUrl, "normal", ["400"]) });
+export const loadSpecialElite = () => ({ fontFamily: register("Special Elite", specialEliteUrl, "normal", ["400"]) });
+export const loadPermanentMarker = () => ({
+  fontFamily: register("Permanent Marker", permanentMarkerUrl, "normal", ["400"]),
 });

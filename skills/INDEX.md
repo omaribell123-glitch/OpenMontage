@@ -140,6 +140,8 @@ Pipeline type skills provide production guidance for specific video formats, ind
 | Animation Pipeline | `creative/animation-pipeline.md` | Motion graphics, easing, transitions, composition |
 | 3D World Generation | `creative/3d-world-generation.md` | Continuous Three.js terrain worlds with semantic regions, explicit blockout/production tiers, licensed GLTF/PBR assets, diagnostics, and deterministic camera paths |
 | Character Animation Pipeline | `pipelines/character-animation/` | Rigged local cartoon characters, pose libraries, action timelines, SVG/Canvas/Remotion/HyperFrames rendering |
+| Life-Story Format | `creative/life-story-format.md` | Second-person "whole life" stories: measured pacing (median shot 2.2 s, ~157 wpm), script structure, shot vocabulary, LifeStory composition |
+| Life-Story Pipeline | `pipelines/life-story/` | Storybook-lore cutout animation: research → proposal → script → scene plan → assets → edit → compose → publish |
 | Cinematic | `creative/cinematic.md` | Letterbox, film pacing, layered audio, color grading |
 
 ## Pipeline Stage Director Skills
@@ -319,6 +321,7 @@ Style playbooks (`styles/*.yaml`) define visual language, typography, motion, au
 | `flat-motion-graphics` | motion-graphics | energetic, bold | Social media, TikTok, startups |
 | `minimalist-diagram` | whiteboard | focused, technical | Technical deep-dives, architecture |
 | `anime-ghibli` | custom | warm, whimsical, contemplative | Narrative animations, nature-themed stories, emotional storytelling, fantasy visuals |
+| `storybook-lore` | custom | dark, warm, nostalgic, dramatic, wry | Second-person life stories as illustrated cutout animation with film grain (life-story pipeline) |
 
 Load via `styles/playbook_loader.py`: `load_playbook("clean-professional")`. `list_playbooks()` is the authoritative list.
 

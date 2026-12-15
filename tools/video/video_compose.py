@@ -765,7 +765,7 @@ class VideoCompose(BaseTool):
     # Each family MUST map to a distinct composition — collapsing defeats visual grammar.
     # Maps renderer_family → Remotion composition ID.
     # Only compositions registered in remotion-composer/src/Root.tsx are valid.
-    # Current compositions: Explainer, CinematicRenderer, TalkingHead
+    # Current compositions: Explainer, CinematicRenderer, TalkingHead, LifeStory
     RENDERER_FAMILY_MAP = {
         "explainer-data": "Explainer",
         "explainer-teacher": "Explainer",
@@ -775,6 +775,7 @@ class VideoCompose(BaseTool):
         "screen-demo": "Explainer",
         "presenter": "TalkingHead",
         "animation-first": "Explainer",
+        "life-story": "LifeStory",
     }
 
     @classmethod
@@ -927,7 +928,12 @@ class VideoCompose(BaseTool):
         """
 
         staged_by_source: dict[Path, str] = {}
-        media_keys = {"source", "src", "backgroundSrc", "backgroundImage", "backgroundVideo", "images"}
+        media_keys = {
+            "source", "src", "backgroundSrc", "backgroundImage", "backgroundVideo", "images",
+            # LifeStory (remotion-composer/src/lore): voice/music tracks,
+            # cutout puppet layers and newspaper photos.
+            "narration", "music", "body", "head", "photo",
+        }
 
         def visit(node: Any, parent_key: str | None = None) -> Any:
             if isinstance(node, dict):
@@ -1713,7 +1719,10 @@ class VideoCompose(BaseTool):
                 profile=profile,
             )
         # --- Explicit Remotion path (render_runtime == 'remotion') ---
-        if self._needs_remotion(resolved_cuts):
+        # LifeStory renders from edit_decisions.life_story, not from cut
+        # sources, so cut types cannot decide the engine; it is Remotion-only.
+        life_story_family = edit_decisions.get("renderer_family") == "life-story"
+        if (life_story_family and self._remotion_available()) or self._needs_remotion(resolved_cuts):
             remotion_inputs: dict[str, Any] = {
                 "edit_decisions": dict(edit_decisions, cuts=resolved_cuts),
                 "output_path": str(output_path),
@@ -2065,6 +2074,21 @@ class VideoCompose(BaseTool):
         # Caption look: CaptionOverlay props from edit_decisions, passed through as-is.
         if isinstance((composition_data.get("subtitles") or {}).get("caption_props"), dict):
             props["captionProps"] = composition_data["subtitles"]["caption_props"]
+
+        if composition_id == "LifeStory":
+            # LifeStory takes its own shot/chapter tree, carried in
+            # edit_decisions.life_story. cuts stay in edit_decisions for audit
+            # (one per shot) but the composition does not read them.
+            life_story = props.get("life_story")
+            if not isinstance(life_story, dict) or not life_story.get("chapters"):
+                return ToolResult(
+                    success=False,
+                    error=(
+                        "renderer_family 'life-story' needs edit_decisions.life_story with a "
+                        "non-empty chapters list (see remotion-composer/src/lore/types.ts)."
+                    ),
+                )
+            props = life_story
 
         if composition_id == "CinematicRenderer":
             if not props.get("scenes") and props.get("cuts"):

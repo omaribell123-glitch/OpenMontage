@@ -9,7 +9,7 @@ PIP = "$(RUN_PYTHON)" -m pip
 
 .DEFAULT_GOAL := setup
 
-.PHONY: setup install install-dev install-gpu bootstrap test test-contracts lint clean preflight demo demo-list hyperframes-doctor hyperframes-warm venv ensure-venv
+.PHONY: setup install install-dev install-gpu install-life-story bootstrap test test-contracts lint clean preflight demo demo-list hyperframes-doctor hyperframes-warm venv ensure-venv
 
 # ---- Virtual environment ----
 
@@ -94,6 +94,13 @@ install-dev: bootstrap
 install-gpu: bootstrap
 	$(PIP) install -r requirements-gpu.txt
 	$(PIP) install diffusers transformers accelerate
+
+# Reference analysis (yt-dlp, Whisper) + the life-story pipeline's free
+# narrator voice (Piper en_US-lessac-high).
+install-life-story: bootstrap
+	$(PIP) install -r requirements-analysis.txt
+	"$(RUN_PYTHON)" -m piper.download_voices --download-dir "$(HOME)/.piper/models" en_US-lessac-high
+	cd remotion-composer && npm install
 
 # ---- Testing ----
 

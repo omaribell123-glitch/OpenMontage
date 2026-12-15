@@ -254,6 +254,7 @@ If the folder has tracks, the proposal and asset stages should present them as o
 | `documentary-montage` | Retrieval-first montage of real footage from free stock and open archives | beta |
 | `animation` | Motion-graphics and animation-first videos | production |
 | `character-animation` | Local rigged cartoon characters and reusable character acting | beta |
+| `life-story` | Second-person "whole life" story told as fast-cut illustrated cutout animation (LifeStory composition) | beta |
 | `hybrid` | Source footage plus support visuals | production |
 | `avatar-spokesperson` | Presenter-led avatar or lip-sync videos | production |
 | `localization-dub` | Subtitle, dub, and translated variants | beta |

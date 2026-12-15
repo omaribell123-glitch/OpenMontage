@@ -196,8 +196,43 @@
     },
     "renderer_family": {
       "type": "string",
-      "enum": ["explainer-data", "explainer-teacher", "cinematic-trailer", "documentary-montage", "product-reveal", "screen-demo", "presenter", "animation-first"],
+      "enum": ["explainer-data", "explainer-teacher", "cinematic-trailer", "documentary-montage", "product-reveal", "screen-demo", "presenter", "animation-first", "life-story"],
       "description": "Locked at proposal stage — creative grammar for this deliverable. Preserved from proposal_packet; edit MUST NOT change without a logged decision."
+    },
+    "life_story": {
+      "type": "object",
+      "description": "Required when renderer_family='life-story'. Props for the LifeStory composition: chapters -> shots -> puppets/props, plus narration, music and watermark. Contract: remotion-composer/src/lore/types.ts (LifeStoryProps). Format rules: skills/creative/life-story-format.md.",
+      "required": ["chapters"],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["numeral", "title", "shots"],
+            "properties": {
+              "numeral": { "type": "string" },
+              "title": { "type": "string" },
+              "cardSeconds": { "type": "number", "minimum": 0 },
+              "shots": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["duration"],
+                  "properties": { "duration": { "type": "number", "exclusiveMinimum": 0 } }
+                }
+              }
+            }
+          }
+        },
+        "narration": { "type": "string" },
+        "music": { "type": "string" },
+        "musicVolume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "watermark": { "type": "string" },
+        "filmLook": { "type": "boolean" },
+        "grain": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
     },
     "render_runtime": {
       "type": "string",

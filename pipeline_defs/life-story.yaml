@@ -1,0 +1,257 @@
+name: life-story
+version: "0.1"
+description: >
+  Long-form "storybook lore" pipeline: one character's whole life told in
+  second person ("what if you were born as..."), chapter by chapter, as
+  fast-cut illustrated cutout animation with story props (tags, maps,
+  corkboards, newspapers, dossiers) and a film finish. Renders with the
+  LifeStory Remotion composition. The subject must be original, public
+  domain, historical, or owned by the user.
+category: animation
+stability: beta
+default_checkpoint_policy: guided
+
+reference_input:
+  supported: true
+  analysis_depth: standard
+  analysis_tools:
+    - video_analyzer
+    - video_downloader
+    - transcript_fetcher
+    - transcriber
+    - scene_detect
+    - frame_sampler
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: false
+
+required_skills:
+  - pipelines/life-story/executive-producer
+  - pipelines/life-story/research-director
+  - pipelines/life-story/proposal-director
+  - pipelines/life-story/script-director
+  - pipelines/life-story/scene-director
+  - pipelines/life-story/asset-director
+  - pipelines/life-story/edit-director
+  - pipelines/life-story/compose-director
+  - pipelines/life-story/publish-director
+  - creative/life-story-format
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/life-story/executive-producer
+  budget_default_usd: 3.00
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 60
+
+compatible_playbooks:
+  recommended:
+    - storybook-lore
+  also_works:
+    - anime-ghibli
+  custom_allowed: true
+
+stages:
+  - name: research
+    skill: pipelines/life-story/research-director
+    produces:
+      - research_brief
+    tools_available: []
+    checkpoint_required: false
+    human_approval_default: false
+    review_focus:
+      - The subject is original, public domain, historical, or owned by the user
+      - The whole life is covered from birth to the end (or the present), in order
+      - Every life event comes from a named source (for original stories, the user's own notes or bible)
+      - At least 8 candidate chapter turning points are listed
+    success_criteria:
+      - Schema-valid research_brief
+      - A dated life timeline with sources for each event
+
+  - name: proposal
+    skill: pipelines/life-story/proposal-director
+    required_artifacts_in:
+      - research_brief
+    optional_artifacts_in:
+      - video_analysis_brief
+    produces:
+      - proposal_packet
+      - decision_log
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Concepts differ in hook, chapter split and tone, and none copies a reference video
+      - Runtime, chapter count and word budget (about 157 wpm) are explicit
+      - Art plan states built-in cutout figures vs drawn/generated character sheets
+      - Voice choice is a smooth, neutral narrator
+      - Render runtime is presented to the user (LifeStory runs on Remotion)
+    success_criteria:
+      - Schema-valid proposal_packet with renderer_family "life-story"
+      - User approval recorded before any paid asset generation
+    sub_stages:
+      - name: sample
+        description: "30-45 second proof: hook + prologue rendered with LifeStory, real voice, film look"
+        condition: "approved_concept_exists"
+        human_approval_default: true
+        tools_available: [tts_selector, image_selector, video_compose, audio_mixer]
+        review_focus:
+          - "Sample proves voice, art style, pacing (median shot 2-3 s) and prop readability"
+
+  - name: script
+    skill: pipelines/life-story/script-director
+    required_artifacts_in:
+      - proposal_packet
+    optional_artifacts_in:
+      - research_brief
+      - video_analysis_brief
+    produces:
+      - script
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - "Second person, present tense, throughout"
+      - "Cold-open hook teases the biggest beats, then snaps back to birth"
+      - "Each chapter ends on a hook line; at least one early detail is paid off late"
+      - "Word count within +/-10% of runtime x 2.6"
+      - "Closes on an open question to the viewer"
+    success_criteria:
+      - Schema-valid script with one section per chapter
+      - Total word count within budget
+
+  - name: scene_plan
+    skill: pipelines/life-story/scene-director
+    required_artifacts_in:
+      - script
+    optional_artifacts_in:
+      - proposal_packet
+      - video_analysis_brief
+    produces:
+      - scene_plan
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - "One shot per narration beat; median planned shot 2-3 s"
+      - "No more than 3 consecutive shots over 5 s"
+      - "Every shot has motion: camera move, puppet key, or a prop entering"
+      - "A label/year tag at every change of place or time"
+      - "Character designs listed per life stage (chibi childhood, adult)"
+    success_criteria:
+      - Schema-valid scene_plan covering the whole script with no gaps
+      - At least 5 different LifeStory shot types used
+
+  - name: assets
+    skill: pipelines/life-story/asset-director
+    required_artifacts_in:
+      - scene_plan
+      - script
+    optional_artifacts_in:
+      - proposal_packet
+    produces:
+      - asset_manifest
+    preferred_tools:
+      - tts_selector
+      - image_selector
+      - music_gen
+    optional_tools:
+      - bg_remove
+      - music_library
+    tools_available:
+      - tts_selector
+      - piper_tts
+      - image_selector
+      - bg_remove
+      - music_gen
+      - music_library
+      - transcriber
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Narration covers the full script with one consistent narrator voice
+      - Characters are on-model across every shot (same sheet per life stage)
+      - Backgrounds contain no characters and no text
+      - Narration word timings are available to time shots
+      - Total cost within approved budget
+    success_criteria:
+      - Schema-valid asset_manifest
+      - All file paths resolve to existing files
+
+  - name: edit
+    skill: pipelines/life-story/edit-director
+    required_artifacts_in:
+      - scene_plan
+      - asset_manifest
+    optional_artifacts_in:
+      - script
+    produces:
+      - edit_decisions
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - "edit_decisions.renderer_family is 'life-story' and life_story.chapters covers the script"
+      - "Shot durations sum to the narration length within 0.5 s"
+      - "Shot changes land on narration sentence boundaries"
+      - "Chapter cards sit in narration pauses"
+    success_criteria:
+      - Schema-valid edit_decisions with a life_story block
+      - All media paths in life_story exist
+
+  - name: compose
+    skill: pipelines/life-story/compose-director
+    required_artifacts_in:
+      - edit_decisions
+      - asset_manifest
+    optional_artifacts_in:
+      - scene_plan
+    produces:
+      - render_report
+      - final_review
+    required_tools:
+      - video_compose
+    optional_tools:
+      - audio_mixer
+    tools_available:
+      - video_compose
+      - audio_mixer
+      - scene_detect
+      - frame_sampler
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Output video exists and is playable
+      - "Measured median shot length is 2-3 s (scene_detect on the render)"
+      - Narration is clear over music; integrated loudness about -16 to -14 LUFS
+      - "Characters stay on-model in sampled frames"
+    success_criteria:
+      - Schema-valid render_report with output paths
+      - Output file passes ffprobe validation
+
+  - name: publish
+    skill: pipelines/life-story/publish-director
+    required_artifacts_in:
+      - render_report
+      - final_review
+    optional_artifacts_in:
+      - proposal_packet
+      - script
+    produces:
+      - publish_log
+    tools_available: [export_bundle]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Chapter timestamps match the rendered chapter cards
+      - Description lists sources and, for fan work, states it is unofficial
+      - AI-generated imagery or voice is disclosed where the platform requires it
+    success_criteria:
+      - Schema-valid publish_log
+      - Export directory contains video, description with chapters, and thumbnail concept
