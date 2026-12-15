@@ -109,8 +109,13 @@ Rules:
 
 ## Audio
 
-- **Voice:** one smooth, neutral narrator. Free local default: Piper
-  `en_US-lessac-high` (`piper_tts`). Paid options via `tts_selector`.
+- **Voice:** one calm male baritone narrator. The reference measured a median
+  pitch of about 138 Hz with an expressive ~11-12 semitone range. Free local
+  default: `kokoro_tts` (Kokoro-82M) with voice `am_fenrir` (US, 136 Hz,
+  12.6 st range) at `speed` 0.8, or `bm_george` (UK, 138 Hz) at 0.92; both
+  land on ~150-160 wpm with the tool's sentence pauses. `am_michael` is a
+  deeper US alternative. Piper is a last-resort fallback. Never clone a real
+  narrator's voice from their videos; match the traits instead.
 - **Music:** dark ambient orchestral bed at ~0.18 under voice; swell into
   chapter cards; drop out for the single most shocking line.
 - **SFX:** sparse — a stamp thump, a door, a gunshot. Not on every cut.

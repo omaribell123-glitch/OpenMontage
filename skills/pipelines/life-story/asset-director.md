@@ -16,7 +16,9 @@ Produce the narration, character art, backgrounds, prop photos and music.
 ## Process
 
 1. **Narration first.** One voice for the whole script. Free local default:
-   `piper_tts` with `en_US-lessac-high`. Render per chapter, then run
+   `kokoro_tts` with `voice: am_fenrir`, `speed: 0.8` (or the voice the user
+   picked at proposal). Write paragraphs separated by blank lines so the tool
+   adds the longer pause there. Render per chapter, then run
    `transcriber` (faster-whisper, word timestamps) on each file so the edit
    stage can cut on sentence boundaries.
 2. **Character sheets** (drawn/generated art plan only). One per character

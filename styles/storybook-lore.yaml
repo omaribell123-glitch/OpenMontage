@@ -61,9 +61,10 @@ motion:
 
 audio:
   voice_style: >
-    One calm, smooth, neutral narrator in second person ("you"). Dry and
-    understated even at the darkest beats; about 155 words per minute; speech
-    on screen roughly 85% of the runtime.
+    One calm male baritone narrator (median pitch ~138 Hz, expressive range)
+    in second person ("you"). Dry and understated even at the darkest beats;
+    about 155 words per minute; speech on screen roughly 85% of the runtime.
+    Free default: kokoro_tts voice am_fenrir at speed 0.8.
   music_mood: "dark ambient orchestral score, low strings and piano, swelling under chapter turns"
   music_volume: 0.18
   sfx_style: "sparse and diegetic: door slams, gunshots, paper thumps on stamps and pins"

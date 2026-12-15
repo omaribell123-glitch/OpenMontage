@@ -27,7 +27,9 @@ approval before anything is generated.
      draft or animatic).
    - *Drawn/generated*: one character sheet per character per life stage +
      one painted background per location (cost = sheets + backgrounds).
-4. **Voice and music.** Smooth neutral narrator; dark ambient score.
+4. **Voice and music.** Offer 2-3 `kokoro_tts` voice samples of the hook
+   (`am_fenrir`, `bm_george`, `am_michael`) and let the user pick; dark
+   ambient score.
 5. **Render runtime.** Present both composition runtimes per the AGENT_GUIDE
    "Present Both Composition Runtimes" rule, with the honest tradeoff:
    - **Remotion** — the `LifeStory` composition (puppets, props, film look,

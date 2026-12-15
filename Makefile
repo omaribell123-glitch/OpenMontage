@@ -96,10 +96,12 @@ install-gpu: bootstrap
 	$(PIP) install diffusers transformers accelerate
 
 # Reference analysis (yt-dlp, Whisper) + the life-story pipeline's free
-# narrator voice (Piper en_US-lessac-high).
+# narrator voices (Kokoro, default; Piper en_US-lessac-high, fallback).
 install-life-story: bootstrap
 	$(PIP) install -r requirements-analysis.txt
 	"$(RUN_PYTHON)" -m piper.download_voices --download-dir "$(HOME)/.piper/models" en_US-lessac-high
+	mkdir -p "$(HOME)/.kokoro"
+	cd "$(HOME)/.kokoro" && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $$f ] || curl -fL -o $$f "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$$f"; done
 	cd remotion-composer && npm install
 
 # ---- Testing ----

@@ -4,4 +4,6 @@ yt-dlp>=2026.12.12          # video_downloader: fetch reference videos
 youtube-transcript-api>=1.2 # transcript_fetcher: free YouTube captions
 faster-whisper>=1.2         # transcriber: local speech-to-text with word timings
 av>=12,<16                  # faster-whisper's decode_audio passes an argument av 16+ removed
-piper-tts>=1.3              # piper_tts: free local narration
+kokoro-onnx>=0.6            # kokoro_tts: free natural narration (default life-story voice)
+soundfile>=0.12             # kokoro_tts writes WAV
+piper-tts>=1.3              # piper_tts: lighter fallback voice
