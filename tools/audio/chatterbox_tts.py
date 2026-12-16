@@ -53,24 +53,16 @@ PARAGRAPH_PAUSE = 1.0
 DEFAULT_BEAT = 0.6
 MAX_CHUNK_WORDS = 24
 
-# Delivery defaults, chosen by measuring takes of the same script: these gave
-# the widest pitch movement (most engaging) with every word still transcribed
-# correctly, at ~154 wpm. Higher exaggeration started to slur words.
-DEFAULT_EXAGGERATION = 0.72
-DEFAULT_EMPHASIS_EXAGGERATION = 1.0
-DEFAULT_CFG_WEIGHT = 0.4
-DEFAULT_EMPHASIS_CFG_WEIGHT = 0.3
-
 _TOKEN_RE = re.compile(r"\[pause(?:\s+([0-9]*\.?[0-9]+))?\]", re.I)
 _SENTENCE_RE = re.compile(r"(?<=[.?!…])\s+")
 
 
 def plan_chunks(
     text: str,
-    exaggeration: float = DEFAULT_EXAGGERATION,
-    emphasis_exaggeration: float = DEFAULT_EMPHASIS_EXAGGERATION,
-    cfg_weight: float = DEFAULT_CFG_WEIGHT,
-    emphasis_cfg_weight: float = DEFAULT_EMPHASIS_CFG_WEIGHT,
+    exaggeration: float = 0.5,
+    emphasis_exaggeration: float = 0.75,
+    cfg_weight: float = 0.5,
+    emphasis_cfg_weight: float = 0.35,
     seed: int = 7,
 ) -> list[dict[str, Any]]:
     """Turn marked-up narration into synthesis chunks with explicit pauses.
@@ -182,10 +174,10 @@ class ChatterboxTTS(BaseTool):
                 "type": "string",
                 "description": "Reference clip for the voice (5-15 s). Defaults to ~/.chatterbox/narrator_prompt.wav, else the built-in voice. Must be synthetic or used with the speaker's consent.",
             },
-            "exaggeration": {"type": "number", "default": DEFAULT_EXAGGERATION, "minimum": 0.25, "maximum": 2.0},
-            "emphasis_exaggeration": {"type": "number", "default": DEFAULT_EMPHASIS_EXAGGERATION, "minimum": 0.25, "maximum": 2.0},
-            "cfg_weight": {"type": "number", "default": DEFAULT_CFG_WEIGHT, "minimum": 0.0, "maximum": 1.0, "description": "Lower = slower, more deliberate delivery."},
-            "emphasis_cfg_weight": {"type": "number", "default": DEFAULT_EMPHASIS_CFG_WEIGHT, "minimum": 0.0, "maximum": 1.0},
+            "exaggeration": {"type": "number", "default": 0.5, "minimum": 0.25, "maximum": 2.0},
+            "emphasis_exaggeration": {"type": "number", "default": 0.75, "minimum": 0.25, "maximum": 2.0},
+            "cfg_weight": {"type": "number", "default": 0.5, "minimum": 0.0, "maximum": 1.0, "description": "Lower = slower, more deliberate delivery."},
+            "emphasis_cfg_weight": {"type": "number", "default": 0.35, "minimum": 0.0, "maximum": 1.0},
             "seed": {"type": "integer", "default": 7},
             "device": {"type": "string", "enum": ["cpu", "cuda", "mps"]},
             "output_path": {"type": "string"},
@@ -224,10 +216,10 @@ class ChatterboxTTS(BaseTool):
             return ToolResult(success=False, error="Chatterbox TTS not available. " + self.install_instructions)
         chunks = plan_chunks(
             inputs["text"],
-            exaggeration=float(inputs.get("exaggeration", DEFAULT_EXAGGERATION)),
-            emphasis_exaggeration=float(inputs.get("emphasis_exaggeration", DEFAULT_EMPHASIS_EXAGGERATION)),
-            cfg_weight=float(inputs.get("cfg_weight", DEFAULT_CFG_WEIGHT)),
-            emphasis_cfg_weight=float(inputs.get("emphasis_cfg_weight", DEFAULT_EMPHASIS_CFG_WEIGHT)),
+            exaggeration=float(inputs.get("exaggeration", 0.5)),
+            emphasis_exaggeration=float(inputs.get("emphasis_exaggeration", 0.75)),
+            cfg_weight=float(inputs.get("cfg_weight", 0.5)),
+            emphasis_cfg_weight=float(inputs.get("emphasis_cfg_weight", 0.35)),
             seed=int(inputs.get("seed", 7)),
         )
         if not chunks:
@@ -274,7 +266,7 @@ class ChatterboxTTS(BaseTool):
             data={
                 "provider": self.provider,
                 "chunks": len(chunks),
-                "emphasised_chunks": sum(1 for c in chunks if c["exaggeration"] > float(inputs.get("exaggeration", DEFAULT_EXAGGERATION))),
+                "emphasised_chunks": sum(1 for c in chunks if c["exaggeration"] > float(inputs.get("exaggeration", 0.5))),
                 "voice_prompt": prompt,
                 "audio_seconds": info.get("seconds"),
                 "device": info.get("device"),
