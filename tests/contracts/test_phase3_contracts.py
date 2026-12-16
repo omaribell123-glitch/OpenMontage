@@ -712,6 +712,7 @@ class TestCapabilityMetadata:
             "minicut",
             "azure",
             "cartesia",
+            "chatterbox",
             "dashscope",
             "doubao",
             "elevenlabs",

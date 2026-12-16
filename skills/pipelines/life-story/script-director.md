@@ -25,9 +25,12 @@ Write the full narration from the approved concept.
 5. **Callback:** plant one concrete detail early; pay it off late.
 6. **Tone:** dry understatement at the darkest beats. No melodrama, no
    "in this video".
-7. **Close:** a short reflection, then an open question to the viewer about
+7. **Mark the performance** for `chatterbox_tts` (format skill § Delivery
+   markup): `*word*` on one or two punch lines per chapter, `[pause]` before
+   reveals, blank lines between paragraphs.
+8. **Close:** a short reflection, then an open question to the viewer about
    the character and "who should be born next?".
-8. **Check facts** against the research timeline; never invent events for a
+9. **Check facts** against the research timeline; never invent events for a
    real person.
 
 ## Output

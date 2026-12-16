@@ -33,9 +33,10 @@ read that once, then apply the format rules below.
    the real voice and art direction before producing the full runtime.
 3. **Pacing (scene_plan, compose).** Planned and measured median shot length
    2-3 s; send back if the render's `scene_detect` median is over 3.5 s.
-4. **Voice.** One calm baritone narrator for the whole video. Free local
-   default: `kokoro_tts` voice `am_fenrir` at speed 0.8 (`bm_george` for a
-   British narrator). Do not clone a real person's voice.
+4. **Voice.** One calm baritone narrator for the whole video that sounds
+   natural, with pauses and a few emphasised words. Free local default:
+   `chatterbox_tts` with the synthetic narrator prompt; fallback `kokoro_tts`
+   `am_fenrir`. Do not clone a real person's voice.
 5. **Budget.** Character sheets and backgrounds dominate cost. Reuse
    backgrounds across shots; never generate one image per shot.
 

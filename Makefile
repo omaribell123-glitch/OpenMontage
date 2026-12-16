@@ -96,12 +96,18 @@ install-gpu: bootstrap
 	$(PIP) install diffusers transformers accelerate
 
 # Reference analysis (yt-dlp, Whisper) + the life-story pipeline's free
-# narrator voices (Kokoro, default; Piper en_US-lessac-high, fallback).
+# narrator voices: Chatterbox (expressive, default) with a synthetic Kokoro
+# voice prompt, Kokoro (fast), Piper en_US-lessac-high (last resort).
 install-life-story: bootstrap
 	$(PIP) install -r requirements-analysis.txt
 	"$(RUN_PYTHON)" -m piper.download_voices --download-dir "$(HOME)/.piper/models" en_US-lessac-high
 	mkdir -p "$(HOME)/.kokoro"
 	cd "$(HOME)/.kokoro" && for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $$f ] || curl -fL -o $$f "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$$f"; done
+	@echo "==> Installing Chatterbox (expressive narrator) in its own venv: its pinned torch clashes with ours..."
+	[ -x "$(HOME)/.chatterbox-venv/bin/python" ] || python3 -m venv "$(HOME)/.chatterbox-venv"
+	"$(HOME)/.chatterbox-venv/bin/pip" install chatterbox-tts 'setuptools<81'
+	mkdir -p "$(HOME)/.chatterbox"
+	[ -s "$(HOME)/.chatterbox/narrator_prompt.wav" ] || "$(RUN_PYTHON)" -c "from tools.audio.kokoro_tts import KokoroTTS; r = KokoroTTS().execute({'text': 'You grow up in a small harbour town, in a narrow house by the docks. Your mother works nights. Your father works when he feels like it. And every winter, the sea takes someone you know.', 'voice': 'am_fenrir', 'speed': 0.85, 'output_path': '$(HOME)/.chatterbox/narrator_prompt.wav'}); print('narrator prompt:', r.success)"
 	cd remotion-composer && npm install
 
 # ---- Testing ----
