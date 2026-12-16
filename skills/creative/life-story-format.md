@@ -99,7 +99,14 @@ Rules:
   view, 3-4 expressions (neutral, worried, angry, smile), 2 arm poses. Export
   body, head and face layers as transparent PNGs and use them as a
   `LayeredFigure`. Until art exists, use the built-in cutout figures
-  (`BuiltinFigure`) to block out and time the whole video.
+  (`BuiltinFigure`) to block out and time the whole video. Built-in options:
+  `hairStyle` (short, buzz, long, bald, cap, spiky), `whiskers`,
+  `headband` ({cloth, plate, overEye}), and `mask` (half, full, eyes, lower).
+- **Built-in sets**: room, street, night, desert, interior-dark, paper,
+  village, forest, waterfall, crater, mindscape.
+- **Scenery props** draw behind the puppets: `beast` (a giant many-tailed
+  creature, `tails`, `enter: rise`) and `monument` (a cliff of carved faces,
+  `paint`, `newest`). `weather` (rain, embers, leaves, dust) overlays a shot.
 - **Backgrounds**: one painted background per location, reused across shots
   with different camera moves. Generate with the playbook's
   `image_prompt_prefix`; keep characters out of background prompts.

@@ -42,12 +42,16 @@ export type BuiltinFigure = {
   build: "chibi" | "adult";
   skin?: string;
   hair?: string;
-  /** "short" | "buzz" | "long" | "bald" | "cap" */
-  hairStyle?: "short" | "buzz" | "long" | "bald" | "cap";
+  /** "short" | "buzz" | "long" | "bald" | "cap" | "spiky" */
+  hairStyle?: "short" | "buzz" | "long" | "bald" | "cap" | "spiky";
   outfit?: string;
   outfitAccent?: string;
   /** Optional mask drawn over the face (e.g. a painted mask design). */
-  mask?: { color: string; pattern?: "half" | "full" | "eyes" };
+  mask?: { color: string; pattern?: "half" | "full" | "eyes" | "lower" };
+  /** Three thin marks on each cheek. */
+  whiskers?: boolean;
+  /** Cloth band with a metal plate across the forehead (or slanted over one eye). */
+  headband?: { cloth?: string; plate?: string; overEye?: boolean };
 };
 
 /** A puppet made from separately drawn layers (PNG/SVG with transparency). */
@@ -123,14 +127,20 @@ export type LoreProp =
   | (Timed & { type: "year"; text: string; caption?: string })
   | (Timed & { type: "image"; src: string; x: number; y: number; w: number; enter?: "pop" | "fade" | "slam"; rotate?: number })
   | (Timed & { type: "comment-card"; question: string; author?: string })
-  | (Timed & { type: "storybook-end"; question: string; prompt?: string; handle?: string });
+  | (Timed & { type: "storybook-end"; question: string; prompt?: string; handle?: string })
+  /** Scenery: a giant many-tailed beast drawn behind the puppets. x/y = centre, w = width (% of frame). */
+  | (Timed & { type: "beast"; x: number; y: number; w: number; color?: string; eyes?: string; tails?: number; flip?: boolean; enter?: "fade" | "rise" })
+  /** Scenery: a cliff of carved stone faces across the top of the frame. */
+  | (Timed & { type: "monument"; faces: number; paint?: boolean; newest?: boolean })
+  /** Overlay weather/particles. */
+  | (Timed & { type: "weather"; kind: "rain" | "embers" | "leaves" | "dust" });
 
 export type Shot = {
   /** Seconds. */
   duration: number;
   background?: { src?: string; color?: string; gradient?: [string, string] };
   /** Built-in painted set used when no background image is given. */
-  set?: "room" | "street" | "night" | "desert" | "interior-dark" | "paper";
+  set?: "room" | "street" | "night" | "desert" | "interior-dark" | "paper" | "village" | "forest" | "waterfall" | "crater" | "mindscape";
   camera?: CameraMove;
   /** Sepia memory look for flashbacks. */
   flashback?: boolean;

@@ -1,3 +1,4 @@
+import { Weather } from "./Scenery";
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadAnton, loadPermanentMarker, loadPlayfair, loadSpaceGrotesk, loadSpecialElite } from "../lib/localFonts";
@@ -508,6 +509,8 @@ export const LorePropView: React.FC<{ p: LoreProp }> = ({ p }) => {
       return <CommentCard p={p} />;
     case "storybook-end":
       return <StorybookEnd p={p} />;
+    case "weather":
+      return <Weather p={p} />;
     default:
       return null;
   }

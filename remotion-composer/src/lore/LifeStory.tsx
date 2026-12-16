@@ -15,6 +15,7 @@ import { FilmLook } from "./FilmLook";
 import { FULL_FRAME_PROPS, LorePropView, ANTON, SERIF } from "./Props";
 import { Puppet } from "./Puppet";
 import { BuiltinSet } from "./Sets";
+import { SCENERY_PROPS, SceneryView } from "./Scenery";
 import type { CameraKey, CameraMove, Chapter, LifeStoryProps, Shot } from "./types";
 
 /**
@@ -99,7 +100,8 @@ const Transition: React.FC<{ kind: Shot["transition"] }> = ({ kind }) => {
 const ShotView: React.FC<{ shot: Shot; grain: number; filmLook: boolean }> = ({ shot, grain, filmLook }) => {
   const props = shot.props ?? [];
   const full = props.filter((p) => FULL_FRAME_PROPS.has(p.type));
-  const overlay = props.filter((p) => !FULL_FRAME_PROPS.has(p.type));
+  const scenery = props.filter((p) => SCENERY_PROPS.has(p.type));
+  const overlay = props.filter((p) => !FULL_FRAME_PROPS.has(p.type) && !SCENERY_PROPS.has(p.type));
   const bg = shot.background;
   return (
     <AbsoluteFill style={{ background: "#120b06", overflow: "hidden" }}>
@@ -115,6 +117,9 @@ const ShotView: React.FC<{ shot: Shot; grain: number; filmLook: boolean }> = ({ 
         ) : null}
         {full.map((p, i) => (
           <LorePropView key={`f${i}`} p={p} />
+        ))}
+        {scenery.map((p, i) => (
+          <SceneryView key={`s${i}`} p={p} />
         ))}
         {(shot.puppets ?? []).map((pp, i) => (
           <Puppet key={pp.id ?? i} spec={pp} index={i} />

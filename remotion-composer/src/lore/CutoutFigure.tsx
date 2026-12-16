@@ -151,8 +151,82 @@ export const FigureHead: React.FC<{ f: BuiltinFigure; expression: Expression | s
     </g>
   );
 
+  // Spiky hair: zigzag crown across the top of the head plus a fringe of bangs.
+  const spikyPath = () => {
+    const n = chibi ? 9 : 7;
+    const pts: string[] = [];
+    const a0 = Math.PI + 0.12;
+    const a1 = 2 * Math.PI - 0.12;
+    for (let i = 0; i <= n * 2; i++) {
+      const a = a0 + ((a1 - a0) * i) / (n * 2);
+      const k = i % 2 === 1 ? (chibi ? 1.5 : 1.62) : 0.98;
+      pts.push(`${(cx + Math.cos(a) * rx * (i % 2 === 1 ? 1.12 : 1.04) * (k > 1 ? 1 : 1)).toFixed(1)} ${(cy + Math.sin(a) * ry * k).toFixed(1)}`);
+    }
+    const bangs: string[] = [];
+    const nb = chibi ? 5 : 4;
+    const yUp = cy - ry * 0.62;
+    const yTip = cy - ry * (chibi ? 0.3 : 0.36);
+    for (let i = 0; i <= nb * 2; i++) {
+      const x = cx + rx * 0.98 - (rx * 1.96 * i) / (nb * 2);
+      bangs.push(`${x.toFixed(1)} ${(i % 2 === 1 ? yTip : yUp).toFixed(1)}`);
+    }
+    return `M${pts.join(" L")} L${bangs.join(" L")} Z`;
+  };
+
+  const band =
+    f.headband && !silhouette ? (
+      <g transform={f.headband.overEye ? `rotate(-16 ${cx} ${cy})` : undefined}>
+        <rect
+          x={cx - rx * 1.04}
+          y={f.headband.overEye ? cy - ry * 0.28 : cy - ry * 0.66}
+          width={rx * 2.08}
+          height={ry * 0.24}
+          rx={ry * 0.05}
+          fill={f.headband.cloth ?? "#26324a"}
+        />
+        <rect
+          x={cx - rx * 0.42}
+          y={(f.headband.overEye ? cy - ry * 0.28 : cy - ry * 0.66) - ry * 0.02}
+          width={rx * 0.84}
+          height={ry * 0.28}
+          rx={ry * 0.04}
+          fill={f.headband.plate ?? "#c9ccd2"}
+        />
+        {/* engraved swirl mark (generic) */}
+        <path
+          d={`M${cx} ${(f.headband.overEye ? cy - ry * 0.16 : cy - ry * 0.54)} m${-rx * 0.1} 0 a${rx * 0.1} ${ry * 0.07} 0 1 1 ${rx * 0.2} 0 a${rx * 0.06} ${ry * 0.045} 0 1 1 ${-rx * 0.12} 0`}
+          fill="none"
+          stroke="#5b6068"
+          strokeWidth={2}
+        />
+      </g>
+    ) : null;
+
+  const whiskers =
+    f.whiskers && !silhouette ? (
+      <g stroke={line} strokeWidth={chibi ? 2.6 : 1.8} strokeLinecap="round">
+        {[-1, 1].map((side) =>
+          [0, 1, 2].map((i) => {
+            const x0 = cx + side * rx * 0.42;
+            const y0 = cy + ry * (0.12 + i * 0.1);
+            return <line key={`${side}${i}`} x1={x0} y1={y0} x2={x0 + side * rx * 0.24} y2={y0 + (i - 1) * ry * 0.03} />;
+          }),
+        )}
+      </g>
+    ) : null;
+
+  const lowerMask =
+    f.mask?.pattern === "lower" && !silhouette ? (
+      <g>
+        <clipPath id={`lore-head-${f.build}`}>
+          {chibi ? <ellipse cx={cx} cy={cy} rx={rx} ry={ry} /> : <path d={headPath} />}
+        </clipPath>
+        <rect x={cx - rx - 2} y={cy + ry * (chibi ? 0.16 : 0.12)} width={rx * 2 + 4} height={ry} fill={f.mask.color} clipPath={`url(#lore-head-${f.build})`} />
+      </g>
+    ) : null;
+
   const mask =
-    f.mask && !silhouette ? (
+    f.mask && f.mask.pattern !== "lower" && !silhouette ? (
       f.mask.pattern === "half" ? (
         <path d={headPath ?? ""} fill={f.mask.color} clipPath="url(#lore-half)" opacity={0.95} />
       ) : f.mask.pattern === "eyes" ? (
@@ -178,6 +252,8 @@ export const FigureHead: React.FC<{ f: BuiltinFigure; expression: Expression | s
       ) : null}
       {style === "bald" ? null : style === "cap" ? (
         <path d={`M${cx - rx - 4} ${cy - (chibi ? 22 : 16)} Q${cx} ${cy - ry - 30} ${cx + rx + 4} ${cy - (chibi ? 22 : 16)} Z`} fill={hair} />
+      ) : style === "spiky" ? (
+        <path d={spikyPath()} fill={hair} />
       ) : style === "long" ? (
         <path
           d={`M${cx - rx - 4} ${cy + ry * 0.9} Q${cx - rx - 10} ${cy - ry - 6} ${cx} ${cy - ry - 8} Q${cx + rx + 10} ${cy - ry - 6} ${cx + rx + 4} ${cy + ry * 0.9} L${cx + rx - 6} ${cy - 10} Q${cx} ${cy - ry + 10} ${cx - rx + 6} ${cy - 10} Z`}
@@ -189,8 +265,11 @@ export const FigureHead: React.FC<{ f: BuiltinFigure; expression: Expression | s
           fill={hair}
         />
       )}
+      {band}
       {mask}
       {face}
+      {whiskers}
+      {lowerMask}
     </g>
   );
 };
